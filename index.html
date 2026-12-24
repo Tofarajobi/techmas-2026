@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trident Presents: Techmas 2026</title>
+<!-- Fonts are optional: offline, the fallbacks are used -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ---- Colours: edit here ---- */
+:root{--forest:#0d2b20;--emerald:#134232;--leaf:#2f7a52;--gold:#d9bd7c;--cream:#f7efdc;--red:#b5353b;
+--serif:Fraunces,Georgia,serif;--sans:"Nunito Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--forest);color:var(--cream);font:1.05rem/1.65 var(--sans);overflow-x:hidden}
+canvas,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#confetti{z-index:5;overflow:hidden}
+main{flex:1;width:min(100% - 32px,640px);margin:auto;position:relative;padding:24px 0;text-align:center}
+.screen{display:none}.screen.on{display:block;animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1,h2,h3{font-family:var(--serif);line-height:1.1}
+h1{font-size:clamp(3rem,14vw,5.4rem);color:var(--gold);text-shadow:0 4px 0 var(--forest)}
+.presents{font:700 1.25rem var(--serif);text-shadow:0 2px 6px var(--forest)}
+.hero{position:relative;padding-top:250px}
+.tree{position:absolute;top:0;left:50%;width:270px;margin-left:-135px;z-index:-1;transform-origin:50% 95%;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{94%,98%{transform:none}96%{transform:scaleY(.1)}}
+label{display:block;margin:28px 0 10px;font:1.35rem var(--serif)}
+input,button{font:inherit;border-radius:12px;padding:14px 18px;width:100%;max-width:380px}
+input{background:var(--cream);color:var(--forest);border:2px solid var(--gold);text-align:center}
+button{background:var(--red);color:#fff;border:0;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 4px 0 #762127}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #762127}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#error{min-height:3.3em;margin-top:14px;color:var(--gold)}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* gift */
+#gift{padding:70px 0}
+.box{position:relative;width:150px;height:120px;margin:60px auto;background:var(--red);border-radius:6px;animation:shake .35s 3}
+.box:before,.lid:after{content:"";position:absolute;left:62px;width:26px;top:0;bottom:0;background:var(--gold)}
+.lid{position:absolute;left:-10px;top:-28px;width:170px;height:34px;background:#c9434a;border-radius:6px;animation:pop .6s 1.1s forwards}
+.lid:after{left:72px}
+@keyframes pop{to{transform:translate(50px,-110px) rotate(28deg);opacity:0}}
+/* result */
+h2{font-size:clamp(2.1rem,9vw,3.4rem);color:var(--gold);overflow-wrap:break-word}
+.role{margin-top:6px}
+.award{margin:22px auto;padding:16px;border:3px double var(--gold);border-radius:14px;background:var(--emerald)}
+.award h3{font-size:1.45rem}
+.icon{font-size:3.2rem;display:inline-block;animation:sway 2.5s ease-in-out infinite}
+.letter{background:var(--cream);color:#17291f;text-align:left;padding:28px 22px;border-radius:6px 6px 18px 18px;border-top:10px solid var(--red)}
+.letter p{margin-bottom:1em;white-space:pre-line}
+.wish{font:1.3rem var(--serif);margin:24px 0 8px}
+footer{position:relative;text-align:center;padding:18px;font-size:.9rem;color:var(--gold)}
+.bit{position:absolute;top:-12px;width:8px;height:14px;animation:fall 2.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}canvas,#confetti{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="confetti" aria-hidden="true"></div>
+<main>
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <div class="hero">
+      <!-- THE TREE (round silver specs, one raised eyebrow, smirk) -->
+      <svg class="tree" viewBox="0 0 300 340" role="img" aria-label="A cheeky Christmas tree wearing round silver glasses and a gold star">
+        <rect x="126" y="290" width="48" height="42" rx="8" fill="#80553a"/>
+        <path d="M150 40Q180 98 213 118Q198 124 188 121Q214 174 250 196Q231 205 216 201Q241 252 278 279Q215 312 150 303Q85 312 22 279Q59 252 84 201Q69 205 50 196Q86 174 112 121Q102 124 87 118Q120 98 150 40Z" fill="#2f7a52" stroke="#1d5a3b" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M150 8l10 21 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3z" fill="#e8c766"/>
+        <g class="blink" fill="#10231a"><circle cx="119" cy="163" r="7"/><circle cx="181" cy="163" r="7"/></g>
+        <g fill="none" stroke="#dde3e8" stroke-width="5"><circle cx="119" cy="163" r="24"/><circle cx="181" cy="163" r="24"/><path d="M143 160q7-7 14 0M95 160l-14-7M205 160l14-7"/></g>
+        <g fill="none" stroke="#10231a" stroke-width="5" stroke-linecap="round"><path d="M103 133q14-4 28 1M167 128q15-13 30-3M128 204q24 22 48-6"/></g>
+        <g fill="#e98a86" opacity=".8"><ellipse cx="96" cy="196" rx="13" ry="7"/><ellipse cx="204" cy="196" rx="13" ry="7"/></g>
+        <g fill="#b5353b"><circle cx="82" cy="262" r="10"/><circle cx="191" cy="103" r="7"/><circle cx="217" cy="255" r="10"/></g>
+        <g fill="#e8c766"><circle cx="128" cy="270" r="8"/><circle cx="174" cy="246" r="7"/></g>
+      </svg>
+      <p class="presents">TRIDENT PRESENTS</p>
+      <h1>TECHMAS 2026</h1>
+    </div>
+    <p>The Christmas Release.</p>
+    <p>A festive wish from the one and only tree who's here.</p>
+    <form id="form" novalidate>
+      <label for="name">Who's unwrapping their surprise?</label>
+      <input id="name" autocomplete="off" placeholder="Your name" aria-describedby="error">
+      <button>UNLOCK MY CHRISTMAS MESSAGE</button>
+      <p id="error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- UNWRAPPING -->
+  <section class="screen" id="gift" aria-live="polite">
+    <div class="box"><div class="lid"></div></div>
+    <p>Unwrapping your surprise…</p>
+  </section>
+
+  <!-- GREETING -->
+  <section class="screen" id="result">
+    <h2 id="title" tabindex="-1"></h2>
+    <p class="role" id="role"></p>
+    <div class="award"><span class="icon" id="icon" aria-hidden="true"></span><p>Your developer award</p><h3 id="award"></h3></div>
+    <article class="letter" id="letter"></article>
+    <p class="wish" id="wish"></p>
+    <button id="back">Back to the homepage</button>
+  </section>
+</main>
+<footer>Made with appreciation by the one and only tree. TRIDENT · CHRISTMAS 2026.</footer>
+
+<script>
+/* ---- PEOPLE: edit messages here. A blank line starts a new paragraph. ----
+   Keys must be lowercase. head = name shown in the big greeting. */
+const PEOPLE = {
+tadiwa:{head:"TADIWA",role:"CEO",icon:"⏰",wish:"Merry Christmas, Tadiwa. No deadline on enjoying it.",
+award:"Minister of Deadlines and Professional Shot-Caller.",
+text:`To Trident's very own deadline enthusiast, professional shot-caller and part-time irritant,
+
+Thank you for keeping things interesting at Trident, even though your favourite hobby seems to be assigning deadlines to everything. Your ability to turn absolutely everything into an emergency is truly a talent of its own. And making everything a voting situation.
+
+I hope this Christmas brings you happiness, good health and perhaps a newfound understanding that not everything needs a deadline.
+
+May your holidays be LEGEND... wait for it... DARY! And I hope you're lactose intolerant.
+
+Despite your remarkable commitment to getting on my nerves, I suppose Trident wouldn't quite be the same without you. In fact, it probably wouldn't even exist!
+
+Have a wonderful Christmas, CEO.
+
+With festive regards,
+
+Your favourite colleague and your biggest victim,
+
+Me.
+
+P.S. I'm still never giving you my Crunchyroll account.`},
+
+kyle:{head:"KYLE",role:"Chief Operating Officer",icon:"🔍",wish:"Signed, sealed and (hopefully) free of suspicious clauses.",
+award:"Chief Interrogation Officer and Guardian of the Fine Print.",
+text:`To my former Physics nemesis, professional question asking and Trident's very own Chief Operating Officer,
+
+Who would have thought that the person who spent so much time interrogating me in Physics class would eventually become the person interrogating every document that crosses the Trident desk?
+
+Thank you for keeping us legally conscious, making sure we don't sign away our lives in an NDA and ensuring that absolutely nothing escapes your proofreading. Your dedication to finding something wrong with everything is truly admirable. I suppose some habits are simply impossible to outgrow.
+
+I hope this Christmas brings you happiness, good health, and perhaps a well-deserved break from proofreading documents and asking questions nobody thought to ask.
+
+May your holidays be free of errors, suspicious clauses and unnecessary follow-up questions.
+
+Despite our historical academic rivalry, I'm glad we're on the same team now. Although I still reserve the right to disagree with you.
+
+Have a wonderful Christmas, COO!
+
+With festive regards,
+
+Your former Physics opponent and current colleague,
+
+Me.`},
+
+lawrence:{head:"LAWRENCE",role:"Chief Research Officer",icon:"🍿",wish:"May your Christmas start exactly on time, unlike some movie outings.",
+award:"Minister of Opposition and Unnecessary Aggravation.",
+text:`To Trident's very own professional opposition leader, certified irritant and Chief Research Officer,
+
+I genuinely believe that disagreeing with me is one of your favourite recreational activities. I'm not entirely sure what I've done to deserve such consistent opposition, but I suppose it's one of life's mysteries.
+
+And let's not forget our legendary Doomsday outing. Somehow, you managed to be late and, as a result, I missed the beginning of the movie. I would like it formally recorded that I was ready, willing and punctual, and that the responsibility for those missing minutes rests entirely with you. I hope you've enjoyed living with the consequences of that cinematic injustice.
+
+Truly an unforgettable experience, although I can't say I'm grateful for the missing scenes.
+
+Thank you for bringing your research skills, opinions and remarkable ability to get on my nerves to Trident. Your commitment to opposing me deserves recognition, even if I refuse to acknowledge that you're right.
+
+I hope this Christmas brings you happiness, good health and perhaps a temporary suspension of your disagreement privileges.
+
+May your holidays be peaceful, your research findings be accurate and your ability to irritate me take a well-deserved Christmas break.
+
+Have a wonderful Christmas, CRO!
+
+With festive regards,
+
+Your favourite person to disagree with,
+
+Me.`},
+
+akanaka:{head:"AKANAKA",role:"Chief Technology Officer",icon:"🥁",wish:"Ba-dum-tss. Merry Christmas, Akanaka.",
+award:"Chief Officer of Unfunny Jokes and Technical Confusion.",
+text:`To Trident's very own Chief Technology Officer, professional boredom specialist and supplier of jokes that leave everyone questioning whether they were supposed to laugh,
+
+I must say, your ability to deliver a joke and somehow make the entire room reconsider its sense of humour is truly remarkable. Not everyone can make comedy feel like a technical malfunction, but you have somehow mastered the art.
+
+Thank you for being part of Trident and for bringing your own unique personality to the team. Even if your jokes occasionally require more debugging than our actual projects, we appreciate the contribution.
+
+I hope this Christmas brings you happiness, good health, exciting opportunities and perhaps a software update that improves your comedy module.
+
+May your code compile, your technology function and your jokes finally land.
+
+Have a wonderful Christmas, CTO!
+
+With festive regards,
+
+Your occasionally entertained colleague,
+
+Me.`},
+
+todaishe:{head:"TODA",role:"",icon:"🕵️",wish:"Enjoy your Christmas, however mysteriously you choose to spend it.",
+award:"Director of Mysterious Activities.",
+text:`To Trident's very own quiet observer, certified mystery and man of very few words,
+
+I don't think I've quite figured you out yet, and honestly, I'm not sure I ever will. You have somehow perfected the art of being wonderfully weird and saying just enough to remind us that you're actually there.
+
+Anyway, I hope this Christmas brings you happiness, good health, lots of laughter and everything good you deserve. May the coming year be filled with opportunities, growth and wonderful experiences.
+
+Have a wonderful Christmas, Toda!
+
+With festive regards,
+
+Your colleague,
+
+Me.`},
+
+tofara:{head:"TOFARA",role:"The Creator",icon:"🌲",wish:"Deployment complete. Go and rest, tree.",
+award:"Chief Executive of Christmas Deployments.",
+text:`A little reminder to celebrate the people, the progress and even the chaotic moments that made this year memorable.
+
+Here's to continuing to learn, build, create and occasionally wonder why the code worked five minutes ago.
+
+Merry Christmas to me, too — I deserve a break from debugging.`}
+};
+PEOPLE.toda = PEOPLE.todaishe; // nickname also works
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  scrollTo(0,0);
+}
+
+function confetti(){
+  const colours = ["#d9bd7c","#f7efdc","#b5353b","#4fa574"];
+  for(let i=0;i<70;i++){
+    const b = document.createElement("i");
+    b.className = "bit";
+    b.style.cssText = `left:${Math.random()*100}%;background:${colours[i%4]};animation-delay:${Math.random()*.8}s`;
+    $("confetti").append(b);
+    setTimeout(() => b.remove(), 4000);
+  }
+}
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const key = $("name").value.trim().toLowerCase();
+  if(!Object.hasOwn(PEOPLE,key)){
+    $("error").textContent = "Access denied. You're not on the nice list... or perhaps the tree simply doesn't recognise you. Merry Christmas anyway!";
+    $("name").classList.remove("shake"); void $("name").offsetWidth; $("name").classList.add("shake");
+    return;
+  }
+  const p = PEOPLE[key];
+  $("error").textContent = "";
+  $("title").textContent = `MERRY CHRISTMAS, ${p.head}!`;
+  $("role").textContent = p.role;
+  $("icon").textContent = p.icon;
+  $("award").textContent = p.award;
+  $("wish").textContent = p.wish;
+  $("letter").replaceChildren(...p.text.split("\n\n").map(t => {
+    const el = document.createElement("p"); el.textContent = t; return el;
+  }));
+  $("name").blur();
+  show("gift");
+  setTimeout(() => { show("result"); $("title").focus({preventScroll:true}); confetti(); }, calm ? 300 : 2000);
+});
+
+$("back").addEventListener("click", () => { $("name").value = ""; show("home"); $("name").focus({preventScroll:true}); });
+
+/* ---- Snow ---- */
+const c = $("snow"), x = c.getContext("2d");
+const flakes = Array.from({length:60}, () => ({x:Math.random(),y:Math.random(),r:Math.random()*2+1}));
+function size(){ c.width = innerWidth; c.height = innerHeight; }
+function snow(t){
+  x.clearRect(0,0,c.width,c.height); x.fillStyle = "rgba(247,239,220,.55)";
+  for(const f of flakes){
+    f.y = (f.y + f.r*.0004) % 1;
+    x.beginPath(); x.arc(f.x*c.width + Math.sin(t/1500+f.r*9)*12, f.y*c.height, f.r, 0, 7); x.fill();
+  }
+  requestAnimationFrame(snow);
+}
+addEventListener("resize", size); size(); if(!calm) requestAnimationFrame(snow);
+</script>
+</body>
+</html>
